@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve('c:\\anti gravity\\shriprecast_Website');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'site-data.json'), 'utf8'));
 
 const { brand, aboutParagraphs, products, gallery, clients, imageDims } = DATA;
