@@ -1,0 +1,404 @@
+/* ==========================================================================
+   SHRI INFRATECH PRODUCTS — Motion & Transitions (animations.css)
+   GPU-accelerated properties only (transform, opacity, clip-path).
+   ========================================================================== */
+
+/* ---------- Sticky Header Transition ---------- */
+.site-header {
+  transition:
+    background-color 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth),
+    border-color 0.35s var(--ease-smooth);
+}
+
+.header-inner {
+  transition: min-height 0.35s var(--ease-smooth);
+}
+
+/* ---------- Mega-Menu Dropdown Transition ---------- */
+.mega-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-smooth),
+    visibility 0.3s var(--ease-smooth);
+}
+
+.has-mega.is-open .mega-menu,
+.has-mega:hover .mega-menu,
+.has-mega:focus-within .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ---------- Mobile Slide-Out Drawer ---------- */
+.mobile-drawer-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s var(--ease-smooth),
+    visibility 0.35s var(--ease-smooth);
+}
+
+.mobile-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.38s var(--ease-smooth),
+    visibility 0.38s var(--ease-smooth);
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* ---------- Hero Slider Crossfade & Ken Burns ---------- */
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease-in-out,
+    visibility 0.8s ease-in-out;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.hero-slide-bg img {
+  transform: scale(1);
+}
+
+.hero-diagonal-overlay {
+  opacity: 0;
+  transform: translateX(-32px) skewX(-12deg);
+  transition:
+    opacity 0.75s var(--ease-smooth) 0.15s,
+    transform 0.75s var(--ease-smooth) 0.15s;
+}
+
+.hero-slide.is-active .hero-diagonal-overlay {
+  opacity: 1;
+  transform: translateX(0) skewX(-12deg);
+}
+
+.hero-content > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth);
+}
+
+.hero-slide.is-active .hero-content > *:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+.hero-slide.is-active .hero-content > *:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.24s;
+}
+
+.hero-slide.is-active .hero-content > *:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.36s;
+}
+
+/* ---------- Scroll-Triggered Reveals (Default Visible, Opt-in Motion) ---------- */
+.reveal,
+.reveal-heading {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-active .hero-slide-bg img {
+    animation: heroKenBurns 6.5s var(--ease-smooth) forwards;
+  }
+
+  .js-motion-ready .reveal,
+  .js-motion-ready .reveal-heading {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.6s var(--ease-smooth),
+      transform 0.6s var(--ease-smooth);
+    transition-delay: calc(var(--i, 0) * 100ms);
+  }
+
+  .js-motion-ready .reveal.is-visible,
+  .js-motion-ready .reveal-heading.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Product Carousel & Grid Hover Micro-Interactions ---------- */
+.carousel-card-img img,
+.infra-card-img img,
+.catalog-card-img img,
+.gallery-item img {
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.carousel-card:hover .carousel-card-img img,
+.infra-card:hover .infra-card-img img,
+.catalog-card:hover .catalog-card-img img,
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+.carousel-card-overlay {
+  transition: background 0.4s var(--ease-smooth);
+}
+
+.carousel-card-view {
+  transition:
+    transform 0.35s var(--ease-smooth),
+    background-color 0.25s ease,
+    opacity 0.35s var(--ease-smooth);
+}
+
+.carousel-card:hover .carousel-card-view {
+  transform: scale(1.05);
+}
+
+.infra-card,
+.catalog-card,
+.process-card {
+  transition:
+    transform 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+.infra-card:hover,
+.catalog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px rgba(19, 41, 75, 0.14);
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(19, 41, 75, 0.1);
+}
+
+.process-step-badge {
+  transition:
+    transform 0.35s var(--ease-smooth),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.process-card:hover .process-step-badge {
+  transform: scale(1.1);
+  background-color: var(--color-lime-accent);
+  color: var(--color-navy-primary);
+}
+
+/* ---------- Pill Button Hover Effects ---------- */
+.btn-pill {
+  transition:
+    transform 0.3s var(--ease-smooth),
+    background-color 0.3s ease,
+    box-shadow 0.3s var(--ease-smooth);
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(19, 41, 75, 0.2);
+}
+
+.btn-pill-icon {
+  transition:
+    transform 0.3s var(--ease-smooth),
+    background-color 0.3s ease;
+}
+
+.btn-pill:hover .btn-pill-icon {
+  transform: scale(1.08);
+}
+
+.btn-pill-arrow {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.btn-pill:hover .btn-pill-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Infinite Customer Logo Marquee ---------- */
+.marquee-viewport {
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
+.marquee-item img {
+  filter: grayscale(100%);
+  opacity: 0.78;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-smooth);
+}
+
+.marquee-item:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: clientMarquee 32s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes clientMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Floating Action Buttons & Pulse Ring ---------- */
+.fab-btn {
+  transition:
+    transform 0.3s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth);
+}
+
+.fab-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.fab-tooltip {
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--ease-smooth),
+    transform 0.25s var(--ease-smooth);
+}
+
+.fab-btn:hover .fab-tooltip,
+.fab-btn:focus-visible .fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fab-whatsapp::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid #25d366;
+    opacity: 0;
+    animation: whatsappPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* ---------- Native Dialog Entry Transition ---------- */
+dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 0.28s var(--ease-smooth),
+    transform 0.28s var(--ease-smooth);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+/* ---------- Reduced Motion Global Safeguard for Non-Essential Spatial Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-content > *,
+  .hero-diagonal-overlay,
+  .infra-card,
+  .catalog-card,
+  .process-card,
+  .btn-pill,
+  .fab-btn,
+  dialog[open] {
+    transition-duration: 0.15s;
+  }
+
+  .infra-card:hover,
+  .catalog-card:hover,
+  .process-card:hover,
+  .btn-pill:hover,
+  .fab-btn:hover {
+    transform: none;
+  }
+}

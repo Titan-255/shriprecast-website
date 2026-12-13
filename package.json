@@ -1,0 +1,10 @@
+{
+  "name": "shri-infratech-products-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHRI INFRATECH PRODUCTS (shriprecastslab.com) modernized multi-page static website",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "verify": "node scripts/verify-site.mjs"
+  }
+}
